@@ -994,6 +994,12 @@ export default function Home() {
                 onAddArea={addArea}
                 onEditChild={editChildFromParent}
                 onEditParent={editParentFromChild}
+                onDelete={(id) => {
+                  deleteTask(id);
+                  setReturnToId("");
+                  setEditingId("");
+                  setEditorOpen(false);
+                }}
               />
             </div>
           </div>
@@ -1201,6 +1207,7 @@ function PlanForm({
   onAddArea,
   onEditChild,
   onEditParent,
+  onDelete,
 }: {
   draft: Draft;
   editing: boolean;
@@ -1215,6 +1222,7 @@ function PlanForm({
   onAddArea: (name: string) => void;
   onEditChild: (task: Task) => void;
   onEditParent: (task: Task) => void;
+  onDelete: (id: string) => void;
 }) {
   const [expandedChildId, setExpandedChildId] = useState("");
   const childPlans = currentTask
@@ -1295,6 +1303,19 @@ function PlanForm({
           </div>
         </div>
         <div className="editor-actions">
+          {editing && currentTask ? <button
+            type="button"
+            className="detail-delete"
+            onClick={() => {
+              const childCount = tasks.filter((task) => task.parentId === currentTask.id).length;
+              const message = currentTask.parentId
+                ? `确定删除子计划“${currentTask.title}”吗？父计划不会受影响。`
+                : childCount
+                  ? `确定删除“${currentTask.title}”及其 ${childCount} 个子计划吗？此操作无法撤销。`
+                  : `确定删除计划“${currentTask.title}”吗？`;
+              if (window.confirm(message)) onDelete(currentTask.id);
+            }}
+          >删除计划</button> : null}
           <button type="submit">{editing ? "保存" : "添加计划"}</button>
           <button type="button" className="secondary" onClick={onCancel}>取消</button>
         </div>

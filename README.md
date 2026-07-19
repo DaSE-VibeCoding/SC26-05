@@ -1,4 +1,21 @@
-# iTodo
+<div align="center">
+  <img src="./public/assets/itodo-app-icon-v2.png" width="112" height="112" alt="iTodo 应用图标" />
+  <h1>iTodo</h1>
+  <p><strong>Good Plan and Good Life</strong></p>
+  <p>
+    <img src="https://img.shields.io/badge/%E6%9C%AC%E5%9C%B0%E4%BC%98%E5%85%88-%E6%95%B0%E6%8D%AE%E5%8F%AA%E5%9C%A8%E6%B5%8F%E8%A7%88%E5%99%A8-24A47A?style=flat-square" alt="本地优先" />
+    <img src="https://img.shields.io/badge/%E7%A6%BB%E7%BA%BF%E5%8F%AF%E7%94%A8-%E6%97%A0%E9%9C%80%E8%B4%A6%E5%8F%B7-4F86C6?style=flat-square" alt="离线可用" />
+    <img src="https://img.shields.io/badge/%E6%97%A5%20%7C%20%E5%91%A8%20%7C%20%E6%9C%88-%E5%A4%9A%E8%A7%86%E5%9B%BE%E8%A7%84%E5%88%92-8B5CF6?style=flat-square" alt="多视图规划" />
+    <img src="https://img.shields.io/badge/%E5%91%A8%E5%A4%8D%E7%9B%98-%E8%87%AA%E5%8A%A8%E6%B1%87%E6%80%BB-F59E0B?style=flat-square" alt="周复盘" />
+  </p>
+  <p>
+    <a href="#%E5%BC%80%E5%A7%8B%E4%BD%BF%E7%94%A8">开始使用</a> ·
+    <a href="#%E8%BF%90%E8%A1%8C%E4%B8%8E%E5%8F%91%E5%B8%83">本地运行</a> ·
+    <a href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%AF-itodo">产品特性</a>
+  </p>
+</div>
+
+---
 
 > 一个使用codex vibe coding的基于 **React + Next.js + Cloudflare Workers + D1** 构建的个人任务管理与计划系统，帮助用户以「今日、周、本月」等多种视角管理待办事项，并支持任务分类、层级管理和周期复盘，打造轻量、高效的个人效率工具。
 

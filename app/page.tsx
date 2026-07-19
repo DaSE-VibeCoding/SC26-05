@@ -135,6 +135,8 @@ function makeTask(input: {
 }
 
 function createTemplateTasks(): Task[] {
+  const twoDaysAgoKey = toKey(addDays(today, -2));
+  const yesterdayKey = toKey(addDays(today, -1));
   const tomorrowKey = toKey(addDays(today, 1));
   const dayAfterTomorrowKey = toKey(addDays(today, 2));
   const thirdDayKey = toKey(addDays(today, 3));
@@ -146,6 +148,33 @@ function createTemplateTasks(): Task[] {
     endDate: fourthDayKey,
     priority: "P1",
     area: "work-type",
+    done: false,
+  });
+  const feedbackTask = makeTask({
+    title: "提交数据看板反馈",
+    notes: "示例工作计划。",
+    startDate: twoDaysAgoKey,
+    endDate: twoDaysAgoKey,
+    priority: "P1",
+    area: "work-type",
+    done: true,
+  });
+  const reviewTask = makeTask({
+    title: "复习课程章节",
+    notes: "示例学习计划。",
+    startDate: yesterdayKey,
+    endDate: yesterdayKey,
+    priority: "P2",
+    area: "study",
+    done: true,
+  });
+  const groceryTask = makeTask({
+    title: "补充本周食材",
+    notes: "示例生活计划。",
+    startDate: yesterdayKey,
+    endDate: yesterdayKey,
+    priority: "P3",
+    area: "life",
     done: false,
   });
   const projectChild = makeTask({
@@ -242,7 +271,7 @@ function createTemplateTasks(): Task[] {
     area: "life",
     done: false,
   });
-  return [project, projectChild, followUpTask, focusTask, agendaTask, personalTodayTask, weeklyTask, personalTask, reportTask, notesTask, appointmentTask];
+  return [feedbackTask, reviewTask, groceryTask, project, projectChild, followUpTask, focusTask, agendaTask, personalTodayTask, weeklyTask, personalTask, reportTask, notesTask, appointmentTask];
 }
 
 function createTemplateReviews(): Review[] {

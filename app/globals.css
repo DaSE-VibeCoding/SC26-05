@@ -563,6 +563,18 @@ textarea:focus {
   color: var(--ink);
 }
 
+.editor-actions .detail-delete {
+  margin-right: auto;
+  border: 1px solid color-mix(in srgb, var(--danger) 34%, var(--line));
+  background: var(--surface);
+  color: var(--danger);
+}
+
+.editor-actions .detail-delete:hover {
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 8%, var(--surface));
+}
+
 .composer {
   position: sticky;
   top: 28px;
